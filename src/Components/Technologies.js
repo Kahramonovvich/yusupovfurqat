@@ -65,7 +65,7 @@ export default function Technologies() {
     <section id="technologies" className="relative py-24">
       <div className="container mx-auto px-6 md:px-16">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.65 }} className="mb-14">
-          <span className="text-sm font-medium tracking-[0.2em] uppercase block mb-3" style={{ color: '#0EE6B7', fontFamily: '"Fira Code", monospace' }}>// expertise</span>
+          <span className="text-sm font-medium tracking-[0.2em] uppercase block mb-3" style={{ color: '#0EE6B7', fontFamily: '"Fira Code", monospace' }}>{'// expertise'}</span>
           <h2 className="text-white font-extrabold" style={{ fontSize: 'clamp(32px, 4vw, 52px)' }}>Technologies &amp; Skills</h2>
         </motion.div>
         <div className="section-divider mb-14" />

@@ -75,7 +75,7 @@ export default function About() {
           <div className="md:w-1/2 w-full">
             <motion.div variants={itemVariants} className="mb-3">
               <span className="text-sm font-medium tracking-[0.2em] uppercase" style={{ color: '#0EE6B7', fontFamily: '"Fira Code", monospace' }}>
-                // hello world
+                {'// hello world'}
               </span>
             </motion.div>
             <motion.h1 variants={itemVariants} className="text-white font-extrabold leading-tight mb-3" style={{ fontSize: 'clamp(36px, 5vw, 62px)' }}>
@@ -145,7 +145,7 @@ export default function About() {
                 <div><span style={{ color: 'rgba(255,255,255,0.45)' }}>{close};</span></div>
                 <div className="mt-5 flex items-center gap-2">
                   <motion.div className="w-2 h-2 rounded-full" style={{ background: '#0EE6B7' }} animate={{ opacity: [1, 0.3, 1] }} transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }} />
-                  <span className="text-xs" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: '"Fira Code", monospace' }}>// open to opportunities</span>
+                  <span className="text-xs" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: '"Fira Code", monospace' }}>{'// open to opportunities'}</span>
                 </div>
               </div>
             </div>

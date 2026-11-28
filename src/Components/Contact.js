@@ -17,7 +17,7 @@ export default function Contact() {
       <div className="absolute pointer-events-none" style={{ bottom: '-20%', left: '50%', transform: 'translateX(-50%)', width: '600px', height: '400px', background: 'radial-gradient(ellipse, rgba(112,0,255,0.12) 0%, transparent 70%)', filter: 'blur(60px)' }} />
       <div className="container mx-auto px-6 md:px-16">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.65 }} className="mb-14">
-          <span className="text-sm font-medium tracking-[0.2em] uppercase block mb-3" style={{ color: '#0EE6B7', fontFamily: '"Fira Code", monospace' }}>// get in touch</span>
+          <span className="text-sm font-medium tracking-[0.2em] uppercase block mb-3" style={{ color: '#0EE6B7', fontFamily: '"Fira Code", monospace' }}>{'// get in touch'}</span>
           <h2 className="text-white font-extrabold" style={{ fontSize: 'clamp(32px, 4vw, 52px)' }}>Let's Work Together</h2>
         </motion.div>
         <div className="section-divider mb-14" />

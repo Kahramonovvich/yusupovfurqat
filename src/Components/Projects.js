@@ -98,7 +98,7 @@ export default function Projects() {
     <section id="projects" className="relative py-24">
       <div className="container mx-auto px-6 md:px-16">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.65 }} className="mb-14">
-          <span className="text-sm font-medium tracking-[0.2em] uppercase block mb-3" style={{ color: '#0EE6B7', fontFamily: '"Fira Code", monospace' }}>// my work</span>
+          <span className="text-sm font-medium tracking-[0.2em] uppercase block mb-3" style={{ color: '#0EE6B7', fontFamily: '"Fira Code", monospace' }}>{'// my work'}</span>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <h2 className="text-white font-extrabold" style={{ fontSize: 'clamp(32px, 4vw, 52px)' }}>Featured Projects</h2>
             <p className="text-sm max-w-xs" style={{ color: 'rgba(255,255,255,0.4)' }}>A selection of projects I have built with care and precision.</p>

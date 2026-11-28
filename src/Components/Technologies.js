@@ -1,36 +1,99 @@
-import React from 'react'
-import { subTechno, technologies } from '../utilits/constants'
+import React from 'react';
+import { motion } from 'framer-motion';
+import { subTechno, technologies } from '../utilits/constants';
+
+function SkillBar({ tech, index }) {
+  return (
+    <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ delay: index * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="mb-7">
+      <div className="flex justify-between items-center mb-2.5">
+        <span className="text-white font-medium text-sm">{tech.title}</span>
+        <span className="text-xs font-semibold px-3 py-1 rounded-full" style={{ background: 'rgba(14,230,183,0.1)', color: '#0EE6B7', border: '1px solid rgba(14,230,183,0.2)' }}>{tech.subtitle}</span>
+      </div>
+      <div className="rounded-full overflow-hidden" style={{ height: '6px', background: 'rgba(255,255,255,0.05)' }}>
+        <motion.div initial={{ width: 0 }} whileInView={{ width: tech.width }} viewport={{ once: true }} transition={{ delay: index * 0.1 + 0.3, duration: 1.1, ease: [0.22, 1, 0.36, 1] }} className="h-full rounded-full" style={{ background: 'linear-gradient(90deg, #0EE6B7, #7000FF)' }} />
+      </div>
+    </motion.div>
+  );
+}
+
+function TechPill({ tech, index }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.85 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.05, duration: 0.4 }}
+      whileHover={{ scale: 1.06, borderColor: 'rgba(14,230,183,0.4)', color: '#fff', transition: { duration: 0.2 } }}
+      className="px-4 py-3 rounded-xl text-sm font-medium text-center cursor-default"
+      style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.55)' }}
+    >
+      {tech.title}
+    </motion.div>
+  );
+}
+
+function TechIconCard({ icon, label, index }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.07, duration: 0.5 }}
+      whileHover={{ y: -6, scale: 1.05 }}
+      className="flex flex-col items-center gap-2 p-4 rounded-2xl cursor-default"
+      style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', minWidth: '70px' }}
+    >
+      <span className="text-2xl" aria-label={label}>{icon}</span>
+      <span className="text-xs font-medium" style={{ color: 'rgba(255,255,255,0.5)' }}>{label}</span>
+    </motion.div>
+  );
+}
+
+const techIcons = [
+  { icon: '⚛️', label: 'React' },
+  { icon: '▲', label: 'Next.js' },
+  { icon: '🟨', label: 'JavaScript' },
+  { icon: '🎨', label: 'Tailwind' },
+  { icon: '📦', label: 'MUI' },
+  { icon: '🎞️', label: 'Framer' },
+  { icon: '🐙', label: 'GitHub' },
+  { icon: '🖌️', label: 'Figma' },
+];
 
 export default function Technologies() {
-    return (
-        <div id='technologies' className='technologies md:mt-[170px] mt-20'>
-            <div className="container md:px-16 px-4 mx-auto">
-                <h3 className='md:text-h3 text-responsH3 text-white md:mb-20 mb-10'>Technologies</h3>
-                {technologies?.map((tech) => {
-                    return (
-                        <div className="box md:even:my-14 even:my-6 first-of-type:mt-0" key={tech.id}>
-                            <div className="top flex justify-between items-end text-white md:px-8">
-                                <h3 className="md:text-h3 text-responsH3 font-semibold">{tech.title}</h3>
-                                <p className='text-[24px] leading-[36px] font-semibold hidden md:inline-block'>{tech.subtitle}</p>
-                            </div>
-                            <div className="bottom bg-[#162950] w-full md:h-8 h-4 rounded-full">
-                                <div className={`rounded-full h-full bg-gradient-to-r from-[#7000FF] to-[#00FFE0]`}
-                                    style={{ width: `${tech.width}` }}>
-                                </div>
-                            </div>
-                            <p className='text-sm font-semibold text-white md:hidden mt-[2px]'>{tech.subtitle}</p>
-                        </div>
-                    )
-                })}
-                <h3 className="md:text-h3 text-responsH3 text-white md:my-20 my-10">Additional technologies and skills</h3>
-                <ul className='md:px-20 pl-4 flex flex-wrap md:gap-y-8 md:gap-x-0 gap-y-4 gap-x-8'>
-                    {subTechno.map((tech) =>
-                        <li key={tech.title}
-                            className='md:w-1/4 md:text-h3 text-responsH3 font-semibold text-white list-disc'>{tech.title}
-                        </li>
-                    )}
-                </ul>
+  return (
+    <section id="technologies" className="relative py-24">
+      <div className="container mx-auto px-6 md:px-16">
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.65 }} className="mb-14">
+          <span className="text-sm font-medium tracking-[0.2em] uppercase block mb-3" style={{ color: '#0EE6B7', fontFamily: '"Fira Code", monospace' }}>// expertise</span>
+          <h2 className="text-white font-extrabold" style={{ fontSize: 'clamp(32px, 4vw, 52px)' }}>Technologies &amp; Skills</h2>
+        </motion.div>
+        <div className="section-divider mb-14" />
+        <motion.div className="flex flex-wrap gap-3 mb-16" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+          {techIcons.map((tech, i) => (
+            <TechIconCard key={tech.label} icon={tech.icon} label={tech.label} index={i} />
+          ))}
+        </motion.div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20">
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.25em] mb-8" style={{ color: 'rgba(255,255,255,0.3)', fontFamily: '"Fira Code", monospace' }}>Core Proficiency</h3>
+            {technologies.map((tech, i) => <SkillBar key={tech.id} tech={tech} index={i} />)}
+          </div>
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.25em] mb-8" style={{ color: 'rgba(255,255,255,0.3)', fontFamily: '"Fira Code", monospace' }}>Tools &amp; Additional</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {subTechno.map((tech, i) => <TechPill key={tech.title} tech={tech} index={i} />)}
             </div>
+            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.5, duration: 0.6 }} className="mt-8 p-5 rounded-2xl" style={{ background: 'rgba(112,0,255,0.07)', border: '1px solid rgba(112,0,255,0.2)' }}>
+              <div className="flex items-center gap-2 mb-2">
+                <motion.div className="w-2 h-2 rounded-full" style={{ background: '#7000FF' }} animate={{ scale: [1, 1.5, 1] }} transition={{ duration: 2, repeat: Infinity }} />
+                <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'rgba(112,0,255,0.8)' }}>Currently exploring</span>
+              </div>
+              <p className="text-sm" style={{ color: 'rgba(255,255,255,0.5)' }}>TypeScript &middot; Node.js &middot; GraphQL &middot; AWS</p>
+            </motion.div>
+          </div>
         </div>
-    )
+      </div>
+    </section>
+  );
 }

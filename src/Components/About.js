@@ -48,8 +48,8 @@ export default function About() {
   const open = ' {';
   const close = '}';
   const stats = [
-    { number: '7+', label: 'Projects' },
-    { number: '2+', label: 'Years Exp.' },
+    { number: '10+', label: 'Projects' },
+    { number: '3+', label: 'Years Exp.' },
     { number: '15+', label: 'Technologies' },
   ];
   const particles = [

@@ -86,8 +86,8 @@ export default function Nav() {
               </motion.a>
             ))}
             <motion.a
-              href={social[3] ? social[3].slug : '#'}
-              download={social[3] ? social[3].download : undefined}
+              href={social.find((s) => s.download)?.slug || '#'}
+              download={social.find((s) => s.download)?.download}
               className="ml-2 px-5 py-2 rounded-xl text-[#070A0F] text-sm font-semibold"
               style={{ background: '#0EE6B7' }}
               whileHover={{ scale: 1.05, boxShadow: '0 0 25px rgba(14,230,183,0.5)' }}

@@ -1,4 +1,4 @@
-import { CloudDownload, GitHub, Instagram, LinkedIn, Telegram } from '@mui/icons-material';
+import { CloudDownload, Email, GitHub, Instagram, LinkedIn, Telegram } from '@mui/icons-material';
 import legscyHomes from '../img/Screenshot 2024-07-11 030800.png';
 import plant from '../img/Screenshot 2024-07-11 035221.png';
 import auto from '../img/Screenshot 2024-07-11 042001.png';
@@ -137,6 +137,12 @@ export const social = [
     title: 'Instagram',
     slug: 'https://www.instagram.com/kahramonovvich',
     icon: <Instagram />,
+  },
+  {
+    title: 'Email',
+    slug: 'mailto:furqaty263@gmail.com',
+    icon: <Email />,
+    footerOnly: true,
   },
   {
     title: 'Resume',

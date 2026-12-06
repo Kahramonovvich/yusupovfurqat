@@ -1,4 +1,4 @@
-import { CloudDownload, GitHub, Instagram, Telegram } from '@mui/icons-material';
+import { CloudDownload, GitHub, Instagram, LinkedIn, Telegram } from '@mui/icons-material';
 import legscyHomes from '../img/Screenshot 2024-07-11 030800.png';
 import plant from '../img/Screenshot 2024-07-11 035221.png';
 import auto from '../img/Screenshot 2024-07-11 042001.png';
@@ -122,6 +122,11 @@ export const social = [
     title: 'GitHub',
     slug: 'https://github.com/Kahramonovvich',
     icon: <GitHub />,
+  },
+  {
+    title: 'LinkedIn',
+    slug: 'https://www.linkedin.com/in/kahramonovvich/',
+    icon: <LinkedIn />,
   },
   {
     title: 'Telegram',

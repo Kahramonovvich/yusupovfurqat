@@ -68,12 +68,6 @@ export default function Contact() {
                   </motion.a>
                 ))}
               </div>
-              <div className="mt-6 pt-5" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
-                <p className="text-xs" style={{ color: 'rgba(255,255,255,0.3)' }}>Prefer email?</p>
-                <a href="mailto:furqaty263@gmail.com" className="text-sm font-medium mt-1 block transition-colors duration-200" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                  furqaty263@gmail.com
-                </a>
-              </div>
             </div>
           </motion.div>
         </motion.div>

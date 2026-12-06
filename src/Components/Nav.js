@@ -68,7 +68,7 @@ export default function Nav() {
           </ul>
 
           <div className="hidden md:flex items-center gap-2">
-            {social.slice(0, 3).map((icon, i) => (
+            {social.filter((s) => !s.download).map((icon, i) => (
               <motion.a
                 key={icon.title}
                 href={icon.slug}

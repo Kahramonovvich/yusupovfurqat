@@ -53,14 +53,13 @@ export default function Contact() {
                     target="_blank"
                     rel="noreferrer"
                     download={item.download}
-                    className="flex items-center gap-3 p-4 rounded-xl transition-all duration-300"
+                    className="flex items-center gap-3 p-4 rounded-xl"
                     style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.6)', textDecoration: 'none' }}
-                    whileHover={{ y: -3, borderColor: 'rgba(14,230,183,0.35)', color: '#fff', background: 'rgba(14,230,183,0.05)' }}
-                    whileTap={{ scale: 0.97 }}
+                    whileHover={{ y: -3, borderColor: 'rgba(14,230,183,0.35)', color: '#fff', background: 'rgba(14,230,183,0.05)', transition: { duration: 0.15 } }}
+                    whileTap={{ scale: 0.97, transition: { duration: 0.1 } }}
                     initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    whileInView={{ opacity: 1, y: 0, transition: { delay: 0.2 + i * 0.08, duration: 0.4 } }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.2 + i * 0.08, duration: 0.4 }}
                     aria-label={item.title}
                   >
                     <span className="flex-shrink-0">{item.icon}</span>

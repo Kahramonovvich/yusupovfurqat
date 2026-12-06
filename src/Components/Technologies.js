@@ -36,28 +36,29 @@ function TechIconCard({ icon, label, index }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      whileInView={{ opacity: 1, y: 0, transition: { delay: index * 0.07, duration: 0.5 } }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.07, duration: 0.5 }}
-      whileHover={{ y: -6, scale: 1.05 }}
+      whileHover={{ y: -6, scale: 1.05, transition: { duration: 0.15 } }}
       className="flex flex-col items-center gap-2 p-4 rounded-2xl cursor-default"
       style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', minWidth: '70px' }}
     >
-      <span className="text-2xl" aria-label={label}>{icon}</span>
+      <span className="flex items-center justify-center" style={{ height: 32 }}>{icon}</span>
       <span className="text-xs font-medium" style={{ color: 'rgba(255,255,255,0.5)' }}>{label}</span>
     </motion.div>
   );
 }
 
+// invert: logo is black, flip it to white for the dark background
+const logo = (file, invert) => <img src={`/icons/${file}.svg`} alt="" width="28" height="28" loading="lazy" style={{ width: 28, height: 28, filter: invert ? 'invert(1)' : undefined }} />;
 const techIcons = [
-  { icon: '⚛️', label: 'React' },
-  { icon: '▲', label: 'Next.js' },
-  { icon: '🟨', label: 'JavaScript' },
-  { icon: '🎨', label: 'Tailwind' },
-  { icon: '📦', label: 'MUI' },
-  { icon: '🎞️', label: 'Framer' },
-  { icon: '🐙', label: 'GitHub' },
-  { icon: '🖌️', label: 'Figma' },
+  { icon: logo('react'), label: 'React' },
+  { icon: logo('nextjs', true), label: 'Next.js' },
+  { icon: logo('javascript'), label: 'JavaScript' },
+  { icon: logo('tailwind'), label: 'Tailwind' },
+  { icon: logo('mui'), label: 'MUI' },
+  { icon: logo('framer', true), label: 'Framer' },
+  { icon: logo('github', true), label: 'GitHub' },
+  { icon: logo('figma'), label: 'Figma' },
 ];
 
 export default function Technologies() {

@@ -7,17 +7,17 @@ export const projects = [
   {
     id: 5,
     linkName: 'Mebelim',
-    slug: 'https://mebelim.uz',
+    slug: 'https://sale.mebelim.uz',
     description:
       'CRM and ERP platform for furniture business: storefront, admin panel, seller and manager dashboards, B2B version. Server-side rendered, bilingual.',
     tech: ['Next.js', 'SSR', 'Tailwind', 'REST API'],
   },
   {
     id: 10,
-    linkName: 'Mebelim Sale',
-    slug: 'https://sale.mebelim.uz',
+    linkName: 'mebelim.uz',
+    slug: 'https://mebelim.uz',
     description:
-      'Bilingual (uz/ru) server-rendered landing for the Mebelim platform: SEO, analytics and fast mobile pages.',
+      'Company website of the Mebelim software ecosystem for the furniture industry: services, products, news and contacts. Bilingual (uz/ru), server-rendered, SEO-ready.',
     tech: ['Next.js', 'SSR', 'SEO'],
   },
   {

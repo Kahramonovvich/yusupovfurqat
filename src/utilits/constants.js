@@ -2,58 +2,33 @@ import { CloudDownload, Email, GitHub, Instagram, LinkedIn, Telegram } from '@mu
 import legscyHomes from '../img/Screenshot 2024-07-11 030800.png';
 import plant from '../img/Screenshot 2024-07-11 035221.png';
 import auto from '../img/Screenshot 2024-07-11 042001.png';
+import mebelimUz from '../img/p-mebelim-uz.jpg';
+import mebelimSale from '../img/p-mebelim.jpg';
+import workerImg from '../img/p-worker.jpg';
+import forumImg from '../img/p-forum.jpg';
+import taklifImg from '../img/p-taklifnoma.jpg';
 
 export const projects = [
   {
-    id: 5,
-    linkName: 'Mebelim',
-    slug: 'https://sale.mebelim.uz',
-    description:
-      'CRM and ERP platform for furniture business: storefront, admin panel, seller and manager dashboards, B2B version. Server-side rendered, bilingual.',
-    tech: ['Next.js', 'SSR', 'Tailwind', 'REST API'],
-  },
-  {
-    id: 10,
+    id: 1,
     linkName: 'mebelim.uz',
     slug: 'https://mebelim.uz',
     description:
       'Company website of the Mebelim software ecosystem for the furniture industry: services, products, news and contacts. Bilingual (uz/ru), server-rendered, SEO-ready.',
+    image: mebelimUz,
     tech: ['Next.js', 'SSR', 'SEO'],
   },
   {
-    id: 6,
-    linkName: 'Mebelim Worker',
-    slug: 'https://worker.mebelim.uz',
-    description:
-      'Jobs and resumes for the furniture industry: a Next.js website plus a mobile app on Expo with push notifications.',
-    tech: ['Next.js', 'Expo', 'React Native'],
-  },
-  {
-    id: 7,
-    linkName: 'Mebelim Forum',
-    slug: 'https://forum.mebelim.uz',
-    description:
-      'Event website for the Mebelim furniture business forum in Tashkent.',
-    tech: ['Next.js', 'Responsive'],
-  },
-  {
-    id: 8,
-    linkName: 'Taklifnoma',
-    slug: 'https://webtaklifnoma.uz',
-    description:
-      'A wedding e-invitation with a 3D scene built on Three.js and smooth scroll-driven animation.',
-    tech: ['Three.js', 'JavaScript', 'Vercel'],
-  },
-  {
-    id: 9,
-    linkName: 'LoftBek',
-    slug: 'https://loftbek.vercel.app',
-    description:
-      'A furniture shop website with catalog and order flow.',
-    tech: ['Next.js', 'Responsive'],
-  },
-  {
     id: 2,
+    linkName: 'Mebelim',
+    slug: 'https://sale.mebelim.uz',
+    description:
+      'CRM and ERP platform for furniture business: storefront, admin panel, seller and manager dashboards, B2B version. Server-side rendered, bilingual.',
+    image: mebelimSale,
+    tech: ['Next.js', 'SSR', 'Tailwind', 'REST API'],
+  },
+  {
+    id: 3,
     linkName: 'Legacy Homes',
     slug: 'https://legacy-homes.netlify.app/',
     description:
@@ -62,22 +37,49 @@ export const projects = [
     tech: ['React.js', 'Tailwind', 'MUI'],
   },
   {
-    id: 3,
+    id: 4,
     linkName: 'Plants Shop',
     slug: 'https://plantlanding.netlify.app/',
     description:
-      'An e-commerce store for plant lovers — indoor plants, garden essentials, and care products.',
+      'An e-commerce store for plant lovers: indoor plants, garden essentials, and care products.',
     image: plant,
     tech: ['React.js', 'SCSS', 'Responsive'],
   },
   {
-    id: 4,
+    id: 5,
     linkName: 'Auto Essentials',
     slug: 'https://auto-essentials.netlify.app/',
     description:
-      'An online store for auto accessories — seat covers, floor mats, gadgets, and tools.',
+      'An online store for auto accessories: seat covers, floor mats, gadgets, and tools.',
     image: auto,
     tech: ['React.js', 'JavaScript', 'CSS'],
+  },
+  {
+    id: 6,
+    linkName: 'Mebelim Worker',
+    offline: true,
+    description:
+      'Jobs and resumes for the furniture industry: a Next.js website plus a mobile app on Expo with push notifications.',
+    image: workerImg,
+    tech: ['Next.js', 'Expo', 'React Native'],
+  },
+  {
+    id: 7,
+    linkName: 'Mebelim Forum',
+    offline: true,
+    description:
+      'Event website for the Mebelim furniture business forum in Tashkent (September 2026, 250+ guests).',
+    image: forumImg,
+    tech: ['Next.js', 'Responsive'],
+  },
+  {
+    id: 8,
+    linkName: 'Taklifnoma',
+    offline: true,
+    description:
+      'A wedding e-invitation with a 3D scene built on Three.js and smooth scroll-driven animation.',
+    image: taklifImg,
+    tech: ['Three.js', 'JavaScript', 'Vercel'],
   },
 ];
 

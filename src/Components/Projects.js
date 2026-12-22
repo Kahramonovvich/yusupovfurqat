@@ -53,15 +53,15 @@ function ProjectCard({ project, index }) {
         )}
         <div className="absolute inset-0" style={{ background: hovered ? 'linear-gradient(to bottom, rgba(7,10,15,0.2) 0%, rgba(7,10,15,0.75) 100%)' : 'linear-gradient(to bottom, rgba(7,10,15,0.1) 0%, rgba(7,10,15,0.85) 100%)', transition: 'background 0.4s ease' }} />
         <div className="absolute top-4 left-4">
-          <span className="text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5" style={{ background: 'rgba(14,230,183,0.12)', color: '#0EE6B7', border: '1px solid rgba(14,230,183,0.25)', backdropFilter: 'blur(8px)' }}>
-            <motion.span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: '#0EE6B7' }} animate={{ opacity: [1, 0.4, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
-            Live
+          <span className="text-xs font-medium px-3 py-1 rounded-full flex items-center gap-1.5" style={project.offline ? { background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.6)', border: '1px solid rgba(255,255,255,0.15)', backdropFilter: 'blur(8px)' } : { background: 'rgba(14,230,183,0.12)', color: '#0EE6B7', border: '1px solid rgba(14,230,183,0.25)', backdropFilter: 'blur(8px)' }}>
+            {!project.offline && <motion.span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: '#0EE6B7' }} animate={{ opacity: [1, 0.4, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />}
+            {project.offline ? 'Screenshot' : 'Live'}
           </span>
         </div>
         <div className="absolute top-4 right-4 font-black select-none" style={{ color: 'rgba(255,255,255,0.15)', fontSize: '36px', lineHeight: 1 }}>
-          {String(project.id).padStart(2, '0')}
+          {String(index + 1).padStart(2, '0')}
         </div>
-        <motion.a
+        {project.slug && <motion.a
           href={project.slug}
           target="_blank"
           rel="noreferrer"
@@ -73,7 +73,7 @@ function ProjectCard({ project, index }) {
           aria-label={"Open " + project.linkName}
         >
           <ExternalIcon />
-        </motion.a>
+        </motion.a>}
       </div>
       <div className="p-5 flex flex-col flex-1">
         <h3 className="text-white font-bold text-xl mb-2">{project.linkName}</h3>
@@ -85,9 +85,13 @@ function ProjectCard({ project, index }) {
             ))}
           </div>
         )}
-        <motion.a href={project.slug} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold w-fit" style={{ color: '#0EE6B7' }} whileHover={{ x: 4 }} transition={{ duration: 0.2 }}>
-          View Project <ArrowIcon />
-        </motion.a>
+        {project.slug ? (
+          <motion.a href={project.slug} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold w-fit" style={{ color: '#0EE6B7' }} whileHover={{ x: 4 }} transition={{ duration: 0.2 }}>
+            View Project <ArrowIcon />
+          </motion.a>
+        ) : (
+          <span className="text-sm w-fit" style={{ color: 'rgba(255,255,255,0.4)' }}>Demo is offline right now, available on request</span>
+        )}
       </div>
     </motion.div>
   );
